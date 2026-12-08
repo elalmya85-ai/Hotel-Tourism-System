@@ -13,12 +13,23 @@ async function loadHotels() {
     .from("hotels")
     .select("hotel_id, hotel_name, address, city, description, rating, phone");
 
+  const hotelsList = document.getElementById("hotels-list");
+
   if (error) {
-    console.log("خطأ في عرض الفنادق:", error.message);
+    hotelsList.innerHTML = "حصل خطأ في تحميل الفنادق";
+    console.log(error);
     return;
   }
 
-  console.log("بيانات الفنادق:", data);
+  hotelsList.innerHTML = data.map(hotel => `
+    <div>
+      <h3>${hotel.hotel_name}</h3>
+      <p>المدينة: ${hotel.city}</p>
+      <p>العنوان: ${hotel.address}</p>
+      <p>التقييم: ${hotel.rating}</p>
+      <p>الهاتف: ${hotel.phone}</p>
+    </div>
+  `).join("");
 }
 
 loadHotels();
