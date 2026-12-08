@@ -16,7 +16,7 @@ async function loadHotels() {
   const hotelsList = document.getElementById("hotels-list");
 
   if (error) {
-    hotelsList.innerHTML = "حصل خطأ في تحميل الفنادق";
+    hotelsList.innerHTML = "حصل خطأ: " + error.message;
     console.log(error);
     return;
   }
