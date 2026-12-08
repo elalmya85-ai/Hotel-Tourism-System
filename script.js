@@ -1,13 +1,10 @@
 
-// رسالة ترحيب بالموقع
-document.addEventListener("DOMContentLoaded", function () {
-    console.log("نظام إدارة الفنادق والرحلات السياحية يعمل بنجاح");
+const SUPABASE_URL = "https://jtkknvqdhcgpeyvtrvdq.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_tLUfklzSRvJus4rhsz6rIw_-U8D7ODf";
 
-    const buttons = document.querySelectorAll(".card button");
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
-    buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            alert("سيتم تفعيل هذه الخدمة بعد ربط قاعدة البيانات.");
-        });
-    });
-});
+console.log("تم الاتصال بإعدادات Supabase بنجاح");
