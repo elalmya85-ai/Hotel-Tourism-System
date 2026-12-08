@@ -8,3 +8,17 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("تم الاتصال بإعدادات Supabase بنجاح");
+async function loadHotels() {
+  const { data, error } = await supabaseClient
+    .from("hotels")
+    .select("hotel_id, hotel_name, address, city, description, rating, phone");
+
+  if (error) {
+    console.log("خطأ في عرض الفنادق:", error.message);
+    return;
+  }
+
+  console.log("بيانات الفنادق:", data);
+}
+
+loadHotels();
