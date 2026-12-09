@@ -31,5 +31,3 @@ async function loadHotels() {
     </div>
   `).join("");
 }
-
-loadHotels();
