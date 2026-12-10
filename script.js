@@ -31,7 +31,7 @@ async function loadHotels() {
     </div>
   `).join("");
 }
-async function  {
+async function adminLogin() {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
   const message = document.getElementById("message");
@@ -64,6 +64,7 @@ async function  {
 
   message.textContent = "تم تسجيل دخول المدير بنجاح";
   window.location.replace("dashboard.html");
+}
 async function addHotel() {
   const { data: userData, error: userError } =
     await supabaseClient.auth.getUser();
