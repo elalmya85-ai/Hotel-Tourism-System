@@ -16,6 +16,23 @@
 
   <main class="card">
     <h2>مرحباً بك في لوحة التحكم</h2>
+    <h3>إدارة الفنادق</h3>
+
+<input type="text" id="hotel_name" placeholder="اسم الفندق">
+
+<input type="text" id="hotel_address" placeholder="عنوان الفندق">
+
+<input type="text" id="hotel_city" placeholder="المدينة">
+
+<textarea id="hotel_description" placeholder="وصف الفندق"></textarea>
+
+<input type="number" id="hotel_rating" placeholder="التقييم">
+
+<input type="text" id="hotel_phone" placeholder="رقم الهاتف">
+
+<button onclick="addHotel()">إضافة فندق</button>
+
+<div id="hotels-admin-list"></div>
 
     <button onclick="location.href='index.html'">
       عرض الموقع الرئيسي
