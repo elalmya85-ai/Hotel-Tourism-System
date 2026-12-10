@@ -9,27 +9,43 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("تم الاتصال بإعدادات Supabase بنجاح");
 async function loadHotels() {
-  const { data, error } = await supabaseClient
-    .from("hotels")
-    .select("hotel_id, hotel_name, address, city, description, rating, phone");
-
   const hotelsList = document.getElementById("hotels-list");
 
-  if (error) {
-    hotelsList.innerHTML = "حصل خطأ: " + error.message;
-    console.log(error);
+  if (!hotelsList) {
+    alert("مكان عرض الفنادق غير موجود");
     return;
   }
 
-  hotelsList.innerHTML = data.map(hotel => `
-    <div>
-      <h3>${hotel.hotel_name}</h3>
-      <p>المدينة: ${hotel.city}</p>
-      <p>العنوان: ${hotel.address}</p>
-      <p>التقييم: ${hotel.rating}</p>
-      <p>الهاتف: ${hotel.phone}</p>
-    </div>
-  `).join("");
+  hotelsList.innerHTML = "جاري تحميل الفنادق...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("hotels")
+      .select("hotel_id, hotel_name, address, city, description, rating, phone");
+
+    if (error) {
+      hotelsList.innerHTML = "حصل خطأ: " + error.message;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      hotelsList.innerHTML = "لا توجد فنادق مسجلة";
+      return;
+    }
+
+    hotelsList.innerHTML = data.map(hotel => `
+      <div>
+        <h3>${hotel.hotel_name}</h3>
+        <p>المدينة: ${hotel.city}</p>
+        <p>العنوان: ${hotel.address}</p>
+        <p>التقييم: ${hotel.rating}</p>
+        <p>الهاتف: ${hotel.phone}</p>
+      </div>
+    `).join("");
+
+  } catch (err) {
+    hotelsList.innerHTML = "حصل خطأ: " + err.message;
+  }
 }
 async function adminLogin() {
   const email = document.getElementById("email").value;
