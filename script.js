@@ -64,3 +64,4 @@ async function adminLogin() {
 
   message.textContent = "تم تسجيل دخول المدير بنجاح";
 }
+window.location.href = "dashboard.html";
