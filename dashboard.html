@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المدير</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>لوحة تحكم المدير</h1>
+    <p>نظام إدارة الفنادق والرحلات السياحية</p>
+  </header>
+
+  <main class="card">
+    <h2>مرحباً بك في لوحة التحكم</h2>
+
+    <button onclick="location.href='index.html'">
+      عرض الموقع الرئيسي
+    </button>
+
+    <button onclick="logout()">
+      تسجيل الخروج
+    </button>
+
+    <p id="message"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+
+  <script>
+    async function checkAdmin() {
+      const { data } = await supabaseClient.auth.getUser();
+
+      if (!data.user) {
+        location.href = "admin.html";
+        return;
+      }
+
+      const { data: admin, error } = await supabaseClient
+        .from("admins")
+        .select("role")
+        .eq("user_id", data.user.id)
+        .single();
+
+      if (error || !admin || admin.role !== "مدير") {
+        await supabaseClient.auth.signOut();
+        location.href = "admin.html";
+      }
+    }
+
+    async function logout() {
+      await supabaseClient.auth.signOut();
+      location.href = "admin.html";
+    }
+
+    checkAdmin();
+  </script>
+
+</body>
+  </html>
+  
