@@ -31,3 +31,36 @@ async function loadHotels() {
     </div>
   `).join("");
 }
+async function adminLogin() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  message.textContent = "جاري تسجيل الدخول...";
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+  if (error) {
+    message.textContent = "خطأ في تسجيل الدخول: " + error.message;
+    return;
+  }
+
+  const { data: admin, error: adminError } =
+    await supabaseClient
+      .from("admins")
+      .select("role")
+      .eq("user_id", data.user.id)
+      .single();
+
+  if (adminError || !admin || admin.role !== "مدير") {
+    message.textContent = "هذا الحساب ليس لديه صلاحية المدير";
+    await supabaseClient.auth.signOut();
+    return;
+  }
+
+  message.textContent = "تم تسجيل دخول المدير بنجاح";
+}
