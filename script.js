@@ -63,7 +63,7 @@ async function  {
   }
 
   message.textContent = "تم تسجيل دخول المدير بنجاح";
-  window.location.href = "dashboard.html";}
+  window.location.replace("dashboard.html");
 async function addHotel() {
   const { data: userData, error: userError } =
     await supabaseClient.auth.getUser();
