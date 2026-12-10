@@ -65,4 +65,23 @@ async function adminLogin() {
   message.textContent = "تم تسجيل دخول المدير بنجاح";
   window.location.href = "dashboard.html";
 }
+async function addHotel() {
+  const { error } = await supabaseClient
+    .from("hotels")
+    .insert([{
+      hotel_name: document.getElementById("hotel_name").value,
+      address: document.getElementById("hotel_address").value,
+      city: document.getElementById("hotel_city").value,
+      description: document.getElementById("hotel_description").value,
+      rating: Number(document.getElementById("hotel_rating").value),
+      phone: document.getElementById("hotel_phone").value
+    }]);
+
+  if (error) {
+    alert("حصل خطأ: " + error.message);
+    return;
+  }
+
+  alert("تمت إضافة الفندق بنجاح");
+}
 
