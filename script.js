@@ -31,7 +31,7 @@ async function loadHotels() {
     </div>
   `).join("");
 }
-async function adminLogin() {
+async function  {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
   const message = document.getElementById("message");
@@ -63,9 +63,28 @@ async function adminLogin() {
   }
 
   message.textContent = "تم تسجيل دخول المدير بنجاح";
-  window.location.href = "dashboard.html";
-}
+  window.location.href = "dashboard.html";}
 async function addHotel() {
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert("يجب تسجيل دخول المدير أولاً");
+    return;
+  }
+
+  const { data: admin, error: adminError } =
+    await supabaseClient
+      .from("admins")
+      .select("admin_id")
+      .eq("user_id", userData.user.id)
+      .single();
+
+  if (adminError || !admin) {
+    alert("لم يتم العثور على بيانات المدير");
+    return;
+  }
+
   const { error } = await supabaseClient
     .from("hotels")
     .insert([{
@@ -74,7 +93,8 @@ async function addHotel() {
       city: document.getElementById("hotel_city").value,
       description: document.getElementById("hotel_description").value,
       rating: Number(document.getElementById("hotel_rating").value),
-      phone: document.getElementById("hotel_phone").value
+      phone: document.getElementById("hotel_phone").value,
+      admin_id: admin.admin_id
     }]);
 
   if (error) {
@@ -83,5 +103,4 @@ async function addHotel() {
   }
 
   alert("تمت إضافة الفندق بنجاح");
-}
-
+    }
