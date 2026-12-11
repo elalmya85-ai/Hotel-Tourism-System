@@ -261,3 +261,40 @@ async function loadAdminRooms() {
     </div>
   `).join("");
     }
+async function editRoom(roomId) {
+  const newRoomNumber = prompt("اكتب رقم الغرفة الجديد:");
+  if (newRoomNumber === null || newRoomNumber.trim() === "") return;
+
+  const newRoomType = prompt("اكتب نوع الغرفة الجديد:");
+  if (newRoomType === null || newRoomType.trim() === "") return;
+
+  const newPrice = prompt("اكتب سعر الليلة الجديد:");
+  if (newPrice === null || newPrice.trim() === "") return;
+
+  const newCapacity = prompt("اكتب عدد الأشخاص الجديد:");
+  if (newCapacity === null || newCapacity.trim() === "") return;
+
+  const newStatus = prompt("اكتب حالة الغرفة: متاحة أو محجوزة أو صيانة");
+  if (newStatus === null || newStatus.trim() === "") return;
+
+  const { error } = await supabaseClient
+    .from("rooms")
+    .update({
+      room_number: newRoomNumber,
+      room_type: newRoomType,
+      price_per_night: Number(newPrice),
+      capacity: Number(newCapacity),
+      status: newStatus
+    })
+    .eq("room_id", roomId);
+
+  if (error) {
+    alert("حصل خطأ أثناء التعديل: " + error.message);
+    return;
+  }
+
+  alert("تم تعديل بيانات الغرفة بنجاح");
+  loadAdminRooms();
+}
+
+
