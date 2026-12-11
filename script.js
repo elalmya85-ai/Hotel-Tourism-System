@@ -200,3 +200,64 @@ async function editHotel(hotelId) {
   alert("تم تعديل بيانات الفندق بنجاح");
   loadAdminHotels();
 }
+async function addRoom() {
+  const hotelId = Number(document.getElementById("room_hotel_id").value);
+
+  const roomNumber = document.getElementById("room_number").value;
+  const roomType = document.getElementById("room_type").value;
+  const price = Number(document.getElementById("room_price").value);
+  const capacity = Number(document.getElementById("room_capacity").value);
+  const status = document.getElementById("room_status").value;
+
+  const { error } = await supabaseClient
+    .from("rooms")
+    .insert([{
+      hotel_id: hotelId,
+      room_number: roomNumber,
+      room_type: roomType,
+      price_per_night: price,
+      capacity: capacity,
+      status: status
+    }]);
+
+  if (error) {
+    alert("حصل خطأ: " + error.message);
+    return;
+  }
+
+  alert("تمت إضافة الغرفة بنجاح");
+}
+
+async function loadAdminRooms() {
+  const list = document.getElementById("rooms-admin-list");
+
+  if (!list) return;
+
+  list.innerHTML = "جاري تحميل الغرف...";
+
+  const { data, error } = await supabaseClient
+    .from("rooms")
+    .select("room_id, hotel_id, room_number, room_type, price_per_night, capacity, status")
+    .order("room_id", { ascending: true });
+
+  if (error) {
+    list.innerHTML = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "لا توجد غرف مسجلة";
+    return;
+  }
+
+  list.innerHTML = data.map(room => `
+    <div class="card">
+      <h3>الغرفة رقم: ${room.room_number}</h3>
+      <p>رقم الفندق: ${room.hotel_id}</p>
+      <p>نوع الغرفة: ${room.room_type}</p>
+      <p>سعر الليلة: ${room.price_per_night}</p>
+      <p>عدد الأشخاص: ${room.capacity}</p>
+      <p>الحالة: ${room.status}</p>
+    </div>
+  `).join("");
+    }
