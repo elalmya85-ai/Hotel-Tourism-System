@@ -34,6 +34,31 @@
 <button type="button" onclick="loadAdminHotels()">عرض الفنادق المسجلة</button>
 
 <div id="hotels-admin-list"></div>
+    <hr>
+
+<h3>إدارة الغرف</h3>
+
+<input type="number" id="room_hotel_id" placeholder="رقم الفندق">
+
+<input type="text" id="room_number" placeholder="رقم الغرفة">
+
+<input type="text" id="room_type" placeholder="نوع الغرفة">
+
+<input type="number" id="room_price" placeholder="سعر الليلة">
+
+<input type="number" id="room_capacity" placeholder="عدد الأشخاص">
+
+<select id="room_status">
+  <option value="متاحة">متاحة</option>
+  <option value="محجوزة">محجوزة</option>
+  <option value="صيانة">صيانة</option>
+</select>
+
+<button type="button" onclick="addRoom()">إضافة غرفة</button>
+
+<button type="button" onclick="loadAdminRooms()">عرض الغرف المسجلة</button>
+
+<div id="rooms-admin-list"></div>
 
     <button onclick="location.href='index.html'">
       عرض الموقع الرئيسي
