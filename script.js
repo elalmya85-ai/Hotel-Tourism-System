@@ -121,3 +121,36 @@ async function addHotel() {
 
   alert("تمت إضافة الفندق بنجاح");
     }
+
+async function loadAdminHotels() {
+  const list = document.getElementById("hotels-admin-list");
+
+  if (!list) return;
+
+  list.innerHTML = "جاري تحميل الفنادق...";
+
+  const { data, error } = await supabaseClient
+    .from("hotels")
+    .select("hotel_id, hotel_name, address, city, rating, phone")
+    .order("hotel_id", { ascending: true });
+
+  if (error) {
+    list.innerHTML = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "لا توجد فنادق مسجلة";
+    return;
+  }
+
+  list.innerHTML = data.map(hotel => `
+    <div class="card">
+      <h3>${hotel.hotel_name}</h3>
+      <p>المدينة: ${hotel.city}</p>
+      <p>العنوان: ${hotel.address}</p>
+      <p>التقييم: ${hotel.rating}</p>
+      <p>الهاتف: ${hotel.phone}</p>
+    </div>
+  `).join("");
+}
