@@ -39,7 +39,7 @@ async function loadHotels() {
         <p>المدينة: ${hotel.city}</p>
         <p>العنوان: ${hotel.address}</p>
         <p>التقييم: ${hotel.rating}</p>
-              <p>الهاتف: ${hotel.phone}</p>
+        <p>الهاتف: ${hotel.phone}</p>
       </div>
     `).join("");
 
