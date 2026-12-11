@@ -151,9 +151,13 @@ async function loadAdminHotels() {
     <p>التقييم: ${hotel.rating}</p>
     <p>الهاتف: ${hotel.phone}</p>
 
-    <button type="button" onclick="deleteHotel(${hotel.hotel_id})">
-      حذف الفندق
-    </button>
+    <button type="button" onclick="editHotel(${hotel.hotel_id})">
+  تعديل الفندق
+</button>
+
+<button type="button" onclick="deleteHotel(${hotel.hotel_id})">
+  حذف الفندق
+</button>
   </div>
 `).join("");
 }
