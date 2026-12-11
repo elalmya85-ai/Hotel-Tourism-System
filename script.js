@@ -154,3 +154,19 @@ async function loadAdminHotels() {
     </div>
   `).join("");
 }
+async function deleteHotel(hotelId) {
+  if (!confirm("هل أنت متأكد من حذف هذا الفندق؟")) return;
+
+  const { error } = await supabaseClient
+    .from("hotels")
+    .delete()
+    .eq("hotel_id", hotelId);
+
+  if (error) {
+    alert("حصل خطأ أثناء الحذف: " + error.message);
+    return;
+  }
+
+  alert("تم حذف الفندق بنجاح");
+  loadAdminHotels();
+    }
