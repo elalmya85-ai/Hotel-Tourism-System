@@ -177,3 +177,26 @@ async function deleteHotel(hotelId) {
   alert("تم حذف الفندق بنجاح");
   loadAdminHotels();
     }
+async function editHotel(hotelId) {
+  const newName = prompt("اكتب اسم الفندق الجديد:");
+  if (newName === null || newName.trim() === "") return;
+
+  const newCity = prompt("اكتب المدينة الجديدة:");
+  if (newCity === null || newCity.trim() === "") return;
+
+  const { error } = await supabaseClient
+    .from("hotels")
+    .update({
+      hotel_name: newName,
+      city: newCity
+    })
+    .eq("hotel_id", hotelId);
+
+  if (error) {
+    alert("حصل خطأ أثناء التعديل: " + error.message);
+    return;
+  }
+
+  alert("تم تعديل بيانات الفندق بنجاح");
+  loadAdminHotels();
+}
