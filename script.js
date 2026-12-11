@@ -257,7 +257,11 @@ async function loadAdminRooms() {
       <p>نوع الغرفة: ${room.room_type}</p>
       <p>سعر الليلة: ${room.price_per_night}</p>
       <p>عدد الأشخاص: ${room.capacity}</p>
-      <p>الحالة: ${room.status}</p>
+            <p>الحالة: ${room.status}</p>
+
+      <button type="button" onclick="editRoom(${room.room_id})">
+        تعديل الغرفة
+      </button>
     </div>
   `).join("");
     }
