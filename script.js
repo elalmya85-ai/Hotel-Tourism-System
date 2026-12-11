@@ -40,10 +40,7 @@ async function loadHotels() {
         <p>العنوان: ${hotel.address}</p>
         <p>التقييم: ${hotel.rating}</p>
               <p>الهاتف: ${hotel.phone}</p>
-      <button type="button" onclick="deleteHotel(${hotel.hotel_id})">
-        حذف الفندق
-      </button>
-    </div>
+      </div>
     `).join("");
 
   } catch (err) {
