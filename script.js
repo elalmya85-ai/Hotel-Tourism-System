@@ -146,16 +146,19 @@ async function loadAdminHotels() {
     list.innerHTML = "لا توجد فنادق مسجلة";
     return;
   }
+ list.innerHTML = data.map(hotel => `
+  <div class="card">
+    <h3>${hotel.hotel_name}</h3>
+    <p>المدينة: ${hotel.city}</p>
+    <p>العنوان: ${hotel.address}</p>
+    <p>التقييم: ${hotel.rating}</p>
+    <p>الهاتف: ${hotel.phone}</p>
 
-  list.innerHTML = data.map(hotel => `
-    <div class="card">
-      <h3>${hotel.hotel_name}</h3>
-      <p>المدينة: ${hotel.city}</p>
-      <p>العنوان: ${hotel.address}</p>
-      <p>التقييم: ${hotel.rating}</p>
-      <p>الهاتف: ${hotel.phone}</p>
-    </div>
-  `).join("");
+    <button type="button" onclick="deleteHotel(${hotel.hotel_id})">
+      حذف الفندق
+    </button>
+  </div>
+`).join("");
 }
 async function deleteHotel(hotelId) {
   if (!confirm("هل أنت متأكد من حذف هذا الفندق؟")) return;
