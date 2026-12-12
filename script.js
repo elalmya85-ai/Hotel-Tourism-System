@@ -259,9 +259,15 @@ async function loadAdminRooms() {
       <p>عدد الأشخاص: ${room.capacity}</p>
             <p>الحالة: ${room.status}</p>
 
-      <button type="button" onclick="editRoom(${room.room_id})">
-        تعديل الغرفة
-      </button>
+    <button type="button" onclick="editRoom(${room.room_id})">
+  تعديل الغرفة
+</button>
+
+<button type="button" onclick="deleteRoom(${room.room_id})">
+  حذف الغرفة
+</button>
+      
+
     </div>
   `).join("");
     }
