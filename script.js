@@ -326,4 +326,67 @@ async function deleteRoom(roomId) {
   loadAdminRooms();
 }
 
+async function addCustomer() {
+  const name = document.getElementById("customer_name").value.trim();
+  const email = document.getElementById("customer_email").value.trim();
+  const phone = document.getElementById("customer_phone").value.trim();
+
+  if (!name || !email || !phone) {
+    alert("من فضلك املئي جميع بيانات العميل");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("customers")
+    .insert([{
+      full_name: name,
+      email: email,
+      phone: phone
+    }]);
+
+  if (error) {
+    alert("حصل خطأ: " + error.message);
+    return;
+  }
+
+  alert("تمت إضافة العميل بنجاح");
+
+  document.getElementById("customer_name").value = "";
+  document.getElementById("customer_email").value = "";
+  document.getElementById("customer_phone").value = "";
+
+  loadAdminCustomers();
+}
+
+async function loadAdminCustomers() {
+  const list = document.getElementById("customers-admin-list");
+
+  list.innerHTML = "جاري تحميل العملاء...";
+
+  const { data, error } = await supabaseClient
+    .from("customers")
+    .select("customer_id, full_name, email, phone")
+    .order("customer_id", { ascending: true });
+
+  if (error) {
+    list.innerHTML = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "لا يوجد عملاء مسجلون";
+    return;
+  }
+
+  list.innerHTML = data.map(customer => `
+    <div class="card">
+      <h3>${customer.full_name}</h3>
+      <p>البريد الإلكتروني: ${customer.email}</p>
+      <p>رقم الهاتف: ${customer.phone}</p>
+      <p>رقم العميل: ${customer.customer_id}</p>
+    </div>
+  `).join("");
+}
+
+
 
