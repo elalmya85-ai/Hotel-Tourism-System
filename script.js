@@ -384,6 +384,9 @@ async function loadAdminCustomers() {
       <p>البريد الإلكتروني: ${customer.email}</p>
       <p>رقم الهاتف: ${customer.phone}</p>
       <p>رقم العميل: ${customer.customer_id}</p>
+      <button type="button" onclick="editCustomer(${customer.customer_id})">
+  تعديل العميل
+</button>
     </div>
   `).join("");
 }
