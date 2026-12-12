@@ -60,7 +60,29 @@
 <button type="button" onclick="loadAdminRooms()">عرض الغرف المسجلة</button>
 
 <div id="rooms-admin-list"></div>
+    
 
+    
+<hr>
+
+<h3>إدارة العملاء</h3>
+
+<input type="text" id="customer_name" placeholder="اسم العميل">
+
+<input type="email" id="customer_email" placeholder="البريد الإلكتروني">
+
+<input type="text" id="customer_phone" placeholder="رقم الهاتف">
+
+<button type="button" onclick="addCustomer()">
+  إضافة عميل
+</button>
+
+<button type="button" onclick="loadAdminCustomers()">
+  عرض العملاء المسجلين
+</button>
+
+<div id="customers-admin-list"></div>
+    
     <button onclick="location.href='index.html'">
       عرض الموقع الرئيسي
     </button>
