@@ -444,6 +444,68 @@ async function deleteCustomer(customerId) {
   loadAdminCustomers();
 }
   
+async function addTrip() {
+  const name = document.getElementById("trip_name").value.trim();
+  const destination = document.getElementById("trip_destination").value.trim();
+  const description = document.getElementById("trip_description").value.trim();
+
+  if (!name || !destination) {
+    alert("من فضلك اكتبي اسم الرحلة والوجهة");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("trips")
+    .insert([{
+      trip_name: name,
+      destination: destination,
+      description: description
+    }]);
+
+  if (error) {
+    alert("حصل خطأ: " + error.message);
+    return;
+  }
+
+  alert("تمت إضافة الرحلة بنجاح");
+
+  document.getElementById("trip_name").value = "";
+  document.getElementById("trip_destination").value = "";
+  document.getElementById("trip_description").value = "";
+
+  loadAdminTrips();
+}
+
+async function loadAdminTrips() {
+  const list = document.getElementById("trips-admin-list");
+
+  list.innerHTML = "جاري تحميل الرحلات...";
+
+  const { data, error } = await supabaseClient
+    .from("trips")
+    .select("trip_id, trip_name, destination, description")
+    .order("trip_id", { ascending: true });
+
+  if (error) {
+    list.innerHTML = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "لا توجد رحلات مسجلة";
+    return;
+  }
+
+  list.innerHTML = data.map(trip => `
+    <div class="card">
+      <h3>${trip.trip_name}</h3>
+      <p>وجهة الرحلة: ${trip.destination}</p>
+      <p>الوصف: ${trip.description || "لا يوجد وصف"}</p>
+      <p>رقم الرحلة: ${trip.trip_id}</p>
+    </div>
+  `).join("");
+}
+
 
 
 
