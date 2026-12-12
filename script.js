@@ -424,5 +424,26 @@ async function editCustomer(customerId) {
   loadAdminCustomers();
                                        }
 
+async function deleteCustomer(customerId) {
+  const confirmDelete = confirm("هل أنت متأكد من حذف العميل؟");
+
+  if (!confirmDelete) return;
+
+  const { error } = await supabaseClient
+    .from("customers")
+    .delete()
+    .eq("customer_id", customerId);
+
+  if (error) {
+    alert("حصل خطأ أثناء حذف العميل: " + error.message);
+    return;
+  }
+
+  alert("تم حذف العميل بنجاح");
+
+  loadAdminCustomers();
+}
+  
+
 
 
