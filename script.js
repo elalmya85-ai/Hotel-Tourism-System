@@ -306,5 +306,24 @@ async function editRoom(roomId) {
   alert("تم تعديل بيانات الغرفة بنجاح");
   loadAdminRooms();
 }
+async function deleteRoom(roomId) {
+  const confirmDelete = confirm("هل أنت متأكد من حذف الغرفة؟");
+
+  if (!confirmDelete) return;
+
+  const { error } = await supabaseClient
+    .from("rooms")
+    .delete()
+    .eq("room_id", roomId);
+
+  if (error) {
+    alert("حصل خطأ أثناء حذف الغرفة: " + error.message);
+    return;
+  }
+
+  alert("تم حذف الغرفة بنجاح");
+
+  loadAdminRooms();
+}
 
 
