@@ -391,5 +391,33 @@ async function loadAdminCustomers() {
   `).join("");
 }
 
+async function editCustomer(customerId) {
+  const newName = prompt("اكتبي اسم العميل الجديد:");
+  if (newName === null || newName.trim() === "") return;
+
+  const newEmail = prompt("اكتبي البريد الإلكتروني الجديد:");
+  if (newEmail === null || newEmail.trim() === "") return;
+
+  const newPhone = prompt("اكتبي رقم الهاتف الجديد:");
+  if (newPhone === null || newPhone.trim() === "") return;
+
+  const { error } = await supabaseClient
+    .from("customers")
+    .update({
+      full_name: newName,
+      email: newEmail,
+      phone: newPhone
+    })
+    .eq("customer_id", customerId);
+
+  if (error) {
+    alert("حصل خطأ أثناء التعديل: " + error.message);
+    return;
+  }
+
+  alert("تم تعديل بيانات العميل بنجاح");
+  loadAdminCustomers();
+                                       }
+
 
 
