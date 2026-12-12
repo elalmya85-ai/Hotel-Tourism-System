@@ -83,6 +83,27 @@
 
 <div id="customers-admin-list"></div>
     
+<hr>
+
+<h3>إدارة الرحلات السياحية</h3>
+
+<input type="text" id="trip_name" placeholder="اسم الرحلة">
+
+<input type="text" id="trip_destination" placeholder="وجهة الرحلة">
+
+<textarea id="trip_description" placeholder="وصف الرحلة"></textarea>
+
+<button type="button" onclick="addTrip()">
+  إضافة رحلة
+</button>
+
+<button type="button" onclick="loadAdminTrips()">
+  عرض الرحلات المسجلة
+</button>
+
+<div id="trips-admin-list"></div>
+    
+    
     <button onclick="location.href='index.html'">
       عرض الموقع الرئيسي
     </button>
