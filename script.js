@@ -387,6 +387,11 @@ async function loadAdminCustomers() {
       <button type="button" onclick="editCustomer(${customer.customer_id})">
   تعديل العميل
 </button>
+
+<button type="button" onclick="deleteCustomer(${customer.customer_id})">
+  حذف العميل
+</button>
+  
     </div>
   `).join("");
 }
