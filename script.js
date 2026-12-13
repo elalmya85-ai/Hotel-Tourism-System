@@ -447,10 +447,11 @@ async function deleteCustomer(customerId) {
 async function addTrip() {
   const name = document.getElementById("trip_name").value.trim();
   const destination = document.getElementById("trip_destination").value.trim();
+  const departureDate = document.getElementById("trip_departure_date").value;
   const description = document.getElementById("trip_description").value.trim();
 
-  if (!name || !destination) {
-    alert("من فضلك اكتبي اسم الرحلة والوجهة");
+  if (!name || !destination || !departureDate) {
+    alert("من فضلك اكتبي اسم الرحلة والوجهة وتاريخ الرحلة");
     return;
   }
 
@@ -459,6 +460,7 @@ async function addTrip() {
     .insert([{
       trip_name: name,
       destination: destination,
+      departure_date: departureDate,
       description: description
     }]);
 
@@ -471,19 +473,25 @@ async function addTrip() {
 
   document.getElementById("trip_name").value = "";
   document.getElementById("trip_destination").value = "";
+  document.getElementById("trip_departure_date").value = "";
   document.getElementById("trip_description").value = "";
 
   loadAdminTrips();
 }
 
-async function loadAdminTrips() {
+    
+    
+      
+      
+    
+      async function loadAdminTrips() {
   const list = document.getElementById("trips-admin-list");
 
   list.innerHTML = "جاري تحميل الرحلات...";
 
   const { data, error } = await supabaseClient
     .from("trips")
-    .select("trip_id, trip_name, destination, description")
+    .select("trip_id, trip_name, destination, departure_date, description")
     .order("trip_id", { ascending: true });
 
   if (error) {
