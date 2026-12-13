@@ -622,4 +622,127 @@ async function deleteTrip(tripId) {
   alert("تم حذف الرحلة بنجاح");
   loadAdminTrips();
                                   }
+
+
+async function addTripBooking() {
+  const customerId = Number(document.getElementById("booking_customer_id").value);
+  const tripId = Number(document.getElementById("booking_trip_id").value);
+  const travelersCount = Number(document.getElementById("booking_travelers_count").value);
+  const totalPrice = Number(document.getElementById("booking_total_price").value);
+  const status = document.getElementById("booking_status").value;
+
+  if (!customerId || !tripId || travelersCount <= 0 ||
+      document.getElementById("booking_total_price").value === "" ||
+      totalPrice < 0) {
+    alert("من فضلك راجعي بيانات الحجز");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("tripbookings")
+    .insert([{
+      customer_id: customerId,
+      trip_id: tripId,
+      booking_date: new Date().toISOString(),
+      travelers_count: travelersCount,
+      total_price: totalPrice,
+      booking_status: status
+    }]);
+
+  if (error) {
+    alert("حصل خطأ أثناء إضافة الحجز: " + error.message);
+    return;
+  }
+
+  alert("تمت إضافة الحجز بنجاح");
+  loadAdminTripBookings();
+}
+
+async function loadAdminTripBookings() {
+  const list = document.getElementById("trip-bookings-admin-list");
+
+  list.innerHTML = "جاري تحميل الحجوزات...";
+
+  const { data, error } = await supabaseClient
+    .from("tripbookings")
+    .select("trip_booking_id, customer_id, trip_id, booking_date, travelers_count, total_price, booking_status")
+    .order("trip_booking_id", { ascending: true });
+
+  if (error) {
+    list.innerHTML = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "لا توجد حجوزات مسجلة";
+    return;
+  }
+
+  list.innerHTML = data.map(booking => `
+    <div class="card">
+      <p>رقم الحجز: ${booking.trip_booking_id}</p>
+      <p>رقم العميل: ${booking.customer_id}</p>
+      <p>رقم الرحلة: ${booking.trip_id}</p>
+      <p>تاريخ الحجز: ${booking.booking_date}</p>
+      <p>عدد المسافرين: ${booking.travelers_count}</p>
+      <p>السعر الإجمالي: ${booking.total_price}</p>
+      <p>حالة الحجز: ${booking.booking_status}</p>
+
+      <button type="button" onclick="editTripBooking(${booking.trip_booking_id})">
+        تعديل الحجز
+      </button>
+
+      <button type="button" onclick="deleteTripBooking(${booking.trip_booking_id})">
+        حذف الحجز
+      </button>
+    </div>
+  `).join("");
+}
+
+async function editTripBooking(bookingId) {
+  const count = prompt("اكتبي عدد المسافرين الجديد:");
+  if (count === null || count.trim() === "" || Number(count) <= 0) return;
+
+  const price = prompt("اكتبي السعر الإجمالي الجديد:");
+  if (price === null || price.trim() === "" || Number(price) < 0) return;
+
+  const status = prompt("اكتبي حالة الحجز الجديدة: مؤكد أو قيد التأكيد أو ملغي");
+  if (status === null || status.trim() === "") return;
+
+  const { error } = await supabaseClient
+    .from("tripbookings")
+    .update({
+      travelers_count: Number(count),
+      total_price: Number(price),
+      booking_status: status
+    })
+    .eq("trip_booking_id", bookingId);
+
+  if (error) {
+    alert("حصل خطأ أثناء التعديل: " + error.message);
+    return;
+  }
+
+  alert("تم تعديل الحجز بنجاح");
+  loadAdminTripBookings();
+}
+
+async function deleteTripBooking(bookingId) {
+  if (!confirm("هل أنت متأكدة من حذف هذا الحجز؟")) return;
+
+  const { error } = await supabaseClient
+    .from("tripbookings")
+    .delete()
+    .eq("trip_booking_id", bookingId);
+
+  if (error) {
+    alert("حصل خطأ أثناء الحذف: " + error.message);
+    return;
+  }
+
+  alert("تم حذف الحجز بنجاح");
+  loadAdminTripBookings();
+      }
+  
+
     
