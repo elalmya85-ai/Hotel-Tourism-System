@@ -508,6 +508,7 @@ async function addTrip() {
     <div class="card">
       <h3>${trip.trip_name}</h3>
       <p>وجهة الرحلة: ${trip.destination}</p>
+      <p>تاريخ الرحلة: ${trip.departure_date}</p>
       <p>الوصف: ${trip.description || "لا يوجد وصف"}</p>
       <p>رقم الرحلة: ${trip.trip_id}</p>
     </div>
