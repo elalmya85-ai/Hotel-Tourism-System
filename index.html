@@ -119,6 +119,27 @@
     </button>
 
     <div id="public-trips-list"></div>
+        <hr>
+
+<h2>حجز رحلة سياحية</h2>
+
+<input type="text" id="trip_guest_name" placeholder="الاسم بالكامل">
+
+<input type="email" id="trip_guest_email" placeholder="البريد الإلكتروني">
+
+<input type="tel" id="trip_guest_phone" placeholder="رقم الهاتف">
+
+<select id="guest_trip_id">
+    <option value="">اختار الرحلة المناسبة</option>
+</select>
+
+<input type="number" id="trip_travelers_count" placeholder="عدد المسافرين">
+
+<button type="button" onclick="confirmTripBooking()">
+    تأكيد حجز الرحلة
+</button>
+
+<div id="trip-booking-message"></div>
     </section>
         
         
