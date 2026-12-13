@@ -441,9 +441,29 @@ async function deleteCustomer(customerId) {
 
   alert("تم حذف العميل بنجاح");
 
-  loadAdminCustomers();
+  loadAdminCustomers(); 
 }
 async function addTrip() {
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert("يجب تسجيل دخول المدير أولاً");
+    return;
+  }
+
+  const { data: admin, error: adminError } =
+    await supabaseClient
+      .from("admins")
+      .select("admin_id")
+      .eq("user_id", userData.user.id)
+      .single();
+
+  if (adminError || !admin) {
+    alert("لم يتم العثور على بيانات المدير");
+    return;
+  }
+
   const name = document.getElementById("trip_name").value.trim();
   const destination = document.getElementById("trip_destination").value.trim();
   const departureDate = document.getElementById("trip_departure_date").value;
@@ -461,13 +481,8 @@ async function addTrip() {
     return;
   }
 
-  if (returnDate < departureDate) {
-    alert("تاريخ العودة لازم يكون بعد تاريخ الذهاب");
-    return;
-  }
-
-  if (price < 0 || totalSeats <= 0) {
-    alert("السعر يجب ألا يكون سالبًا وعدد المقاعد أكبر من صفر");
+  if (returnDate < departureDate || price < 0 || totalSeats <= 0) {
+    alert("راجعي التواريخ والسعر وعدد المقاعد");
     return;
   }
 
@@ -480,7 +495,8 @@ async function addTrip() {
       return_date: returnDate,
       price: price,
       total_seats: totalSeats,
-      description: description
+      description: description,
+      admin_id: admin.admin_id
     }]);
 
   if (error) {
@@ -500,7 +516,6 @@ async function addTrip() {
 
   loadAdminTrips();
 }
-                          
 async function loadAdminTrips() {
   const list = document.getElementById("trips-admin-list");
 
