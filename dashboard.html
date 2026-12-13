@@ -134,6 +134,36 @@
 
 <div id="trip-bookings-admin-list"></div>
     
+<hr>
+
+<h3>إدارة حجوزات الغرف</h3>
+
+<input type="number" id="room_booking_customer_id" placeholder="رقم العميل">
+
+<input type="number" id="room_booking_room_id" placeholder="رقم الغرفة">
+
+<input type="date" id="room_booking_check_in" placeholder="تاريخ الدخول">
+
+<input type="date" id="room_booking_check_out" placeholder="تاريخ الخروج">
+
+<input type="number" id="room_booking_guests_count" placeholder="عدد النزلاء">
+
+<input type="number" id="room_booking_total_price" placeholder="السعر الإجمالي">
+
+<select id="room_booking_status">
+  <option value="قيد التأكيد">قيد التأكيد</option>
+  <option value="مؤكد">مؤكد</option>
+  <option value="ملغي">ملغي</option>
+  <option value="مكتمل">مكتمل</option>
+</select>
+
+<button type="button" onclick="addRoomBooking()">إضافة حجز غرفة</button>
+
+<button type="button" onclick="loadAdminRoomBookings()">عرض حجوزات الغرف</button>
+
+<div id="room-bookings-admin-list"></div>
+    
+    
     
     
     <button onclick="location.href='index.html'">
