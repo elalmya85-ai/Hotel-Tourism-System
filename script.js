@@ -496,7 +496,7 @@ async function addTrip() {
 
   const { data, error } = await supabaseClient
     .from("trips")
-    .select("trip_id, trip_name, destination, departure_date, description")
+    .select("trip_id, trip_name, destination, departure_date, return_date, description")
     .order("trip_id", { ascending: true });
 
   if (error) {
@@ -513,13 +513,10 @@ async function addTrip() {
     <div class="card">
       <h3>${trip.trip_name}</h3>
       <p>وجهة الرحلة: ${trip.destination}</p>
-      <p>تاريخ الرحلة: ${trip.departure_date}</p>
+      <p>تاريخ الذهاب: ${trip.departure_date}</p>
+      <p>تاريخ العودة: ${trip.return_date}</p>
       <p>الوصف: ${trip.description || "لا يوجد وصف"}</p>
       <p>رقم الرحلة: ${trip.trip_id}</p>
     </div>
   `).join("");
-}
-
-
-
-
+      }
