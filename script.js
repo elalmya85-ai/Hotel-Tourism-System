@@ -443,21 +443,29 @@ async function deleteCustomer(customerId) {
 
   loadAdminCustomers();
 }
-  
 async function addTrip() {
   const name = document.getElementById("trip_name").value.trim();
   const destination = document.getElementById("trip_destination").value.trim();
   const departureDate = document.getElementById("trip_departure_date").value;
   const returnDate = document.getElementById("trip_return_date").value;
+  const price = Number(document.getElementById("trip_price").value);
   const description = document.getElementById("trip_description").value.trim();
 
-  if (!name || !destination || !departureDate || !returnDate) {
-    alert("من فضلك اكتبي اسم الرحلة والوجهة وتاريخ الذهاب والعودة");
+  if (
+    !name || !destination || !departureDate ||
+    !returnDate || document.getElementById("trip_price").value === ""
+  ) {
+    alert("من فضلك املئي جميع البيانات المطلوبة");
     return;
   }
 
   if (returnDate < departureDate) {
     alert("تاريخ العودة لازم يكون بعد تاريخ الذهاب");
+    return;
+  }
+
+  if (price < 0 || !Number.isFinite(price)) {
+    alert("من فضلك اكتبي سعر صحيح");
     return;
   }
 
@@ -468,6 +476,7 @@ async function addTrip() {
       destination: destination,
       departure_date: departureDate,
       return_date: returnDate,
+      price: price,
       description: description
     }]);
 
@@ -482,6 +491,7 @@ async function addTrip() {
   document.getElementById("trip_destination").value = "";
   document.getElementById("trip_departure_date").value = "";
   document.getElementById("trip_return_date").value = "";
+  document.getElementById("trip_price").value = "";
   document.getElementById("trip_description").value = "";
 
   loadAdminTrips();
