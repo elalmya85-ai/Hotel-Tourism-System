@@ -962,3 +962,39 @@ async function confirmRoomBooking() {
 document.addEventListener("DOMContentLoaded", function() {
   loadAvailableRooms();
 });
+
+// عرض الرحلات السياحية المتاحة للعميل
+async function loadPublicTrips() {
+  const list = document.getElementById("public-trips-list");
+
+  if (!list) return;
+
+  list.innerHTML = "جاري تحميل الرحلات...";
+
+  const { data, error } = await supabaseClient
+    .from("trips")
+    .select("*")
+    .order("trip_id", { ascending: true });
+
+  if (error) {
+    list.innerHTML = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "لا توجد رحلات متاحة حاليًا";
+    return;
+  }
+
+  list.innerHTML = data.map(trip => `
+    <div class="card">
+      <h3>${trip.trip_name}</h3>
+      <p>الوجهة: ${trip.destination}</p>
+      <p>الوصف: ${trip.description || "لا يوجد وصف"}</p>
+      <p>تاريخ المغادرة: ${trip.departure_date}</p>
+      <p>تاريخ العودة: ${trip.return_date}</p>
+      <p>السعر: ${trip.price}</p>
+      <p>عدد المقاعد: ${trip.total_seats}</p>
+    </div>
+  `).join("");
+}
