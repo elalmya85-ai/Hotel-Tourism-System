@@ -973,6 +973,7 @@ async function loadPublicTrips() {
   list.innerHTML = "جاري تحميل الرحلات...";
   tripSelect.innerHTML =
     '<option value="">اختار الرحلة المناسبة</option>';
+  tripSelect.style.display = "block";
 
   const { data, error } = await supabaseClient
     .from("trips")
