@@ -897,13 +897,19 @@ async function loadAvailableRooms() {
     return;
   }
 
-  data.forEach(room => {
-    roomSelect.innerHTML += `
-      <option value="${room.room_id}">
-        الغرفة ${room.room_number} - ${room.room_type} - سعر الليلة ${room.price_per_night}
-      </option>
-    `;
-  });
+  roomSelect.innerHTML =
+  '<option value="">اختار الغرفة المناسبة</option>';
+
+data.forEach(room => {
+  const option = document.createElement("option");
+  option.value = room.room_id;
+  option.textContent =
+    `الغرفة ${room.room_number} - ${room.room_type} - سعر الليلة ${room.price_per_night}`;
+  roomSelect.appendChild(option);
+});
+  
+    
+  
 
   list.innerHTML = data.map(room => `
     <div class="card">
