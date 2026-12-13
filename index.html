@@ -83,6 +83,29 @@
 <button onclick="loadAvailableRooms()">عرض الغرف المتاحة</button>
 
 <div id="available-rooms-list"></div>
+            <hr>
+
+<h2>حجز غرفة</h2>
+
+<input type="text" id="guest_name" placeholder="الاسم بالكامل">
+
+<input type="email" id="guest_email" placeholder="البريد الإلكتروني">
+
+<input type="tel" id="guest_phone" placeholder="رقم الهاتف">
+
+<input type="number" id="guest_room_id" placeholder="رقم الغرفة">
+
+<input type="date" id="guest_check_in">
+
+<input type="date" id="guest_check_out">
+
+<input type="number" id="guest_count" placeholder="عدد النزلاء">
+
+<button type="button" onclick="confirmRoomBooking()">
+تأكيد الحجز
+</button>
+
+<div id="guest-booking-message"></div>
         </section>
 
         <section class="card" id="trips">
