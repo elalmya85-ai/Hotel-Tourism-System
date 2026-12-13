@@ -871,3 +871,37 @@ async function deleteRoomBooking(bookingId) {
   loadAdminRoomBookings();
       }
     
+async function loadAvailableRooms() {
+  const list = document.getElementById("available-rooms-list");
+
+  if (!list) return;
+
+  list.innerHTML = "جاري تحميل الغرف المتاحة...";
+
+  const { data, error } = await supabaseClient
+    .from("rooms")
+    .select("room_id, hotel_id, room_number, room_type, price_per_night, capacity, status")
+    .eq("status", "متاحة")
+    .order("room_id", { ascending: true });
+
+  if (error) {
+    list.innerHTML = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "لا توجد غرف متاحة حاليًا";
+    return;
+  }
+
+  list.innerHTML = data.map(room => `
+    <div class="card">
+      <h3>الغرفة رقم: ${room.room_number}</h3>
+      <p>رقم الفندق: ${room.hotel_id}</p>
+      <p>نوع الغرفة: ${room.room_type}</p>
+      <p>سعر الليلة: ${room.price_per_night}</p>
+      <p>عدد الأشخاص: ${room.capacity}</p>
+      <p>الحالة: ${room.status}</p>
+    </div>
+  `).join("");
+      }
