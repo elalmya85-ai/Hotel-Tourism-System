@@ -744,5 +744,86 @@ async function deleteTripBooking(bookingId) {
   loadAdminTripBookings();
       }
   
+async function addRoomBooking() {
+  const customerId = Number(document.getElementById("room_booking_customer_id").value);
+  const roomId = Number(document.getElementById("room_booking_room_id").value);
+  const checkIn = document.getElementById("room_booking_check_in").value;
+  const checkOut = document.getElementById("room_booking_check_out").value;
+  const guestsCount = Number(document.getElementById("room_booking_guests_count").value);
+  const totalPrice = Number(document.getElementById("room_booking_total_price").value);
+  const status = document.getElementById("room_booking_status").value;
 
+  if (!customerId || !roomId || !checkIn || !checkOut ||
+      guestsCount <= 0 ||
+      document.getElementById("room_booking_total_price").value === "" ||
+      totalPrice < 0 || checkOut <= checkIn) {
+    alert("من فضلك راجعي بيانات حجز الغرفة");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("bookings")
+    .insert([{
+      customer_id: customerId,
+      room_id: roomId,
+      booking_date: new Date().toISOString(),
+      check_in: checkIn,
+      check_out: checkOut,
+      guests_count: guestsCount,
+      total_price: totalPrice,
+      booking_status: status
+    }]);
+
+  if (error) {
+    alert("حصل خطأ أثناء إضافة الحجز: " + error.message);
+    return;
+  }
+
+  alert("تمت إضافة حجز الغرفة بنجاح");
+  loadAdminRoomBookings();
+}
+
+async function loadAdminRoomBookings() {
+  const list = document.getElementById("room-bookings-admin-list");
+  if (!list) return;
+
+  list.innerHTML = "جاري تحميل حجوزات الغرف...";
+
+  const { data, error } = await supabaseClient
+    .from("bookings")
+    .select("booking_id, customer_id, room_id, booking_date, check_in, check_out, guests_count, total_price, booking_status")
+    .order("booking_id", { ascending: true });
+
+  if (error) {
+    list.innerHTML = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "لا توجد حجوزات غرف مسجلة";
+    return;
+  }
+
+  list.innerHTML = data.map(booking => `
+    <div class="card">
+      <p>رقم الحجز: ${booking.booking_id}</p>
+      <p>رقم العميل: ${booking.customer_id}</p>
+      <p>رقم الغرفة: ${booking.room_id}</p>
+      <p>تاريخ الحجز: ${booking.booking_date}</p>
+      <p>تاريخ الدخول: ${booking.check_in}</p>
+      <p>تاريخ الخروج: ${booking.check_out}</p>
+      <p>عدد النزلاء: ${booking.guests_count}</p>
+      <p>السعر الإجمالي: ${booking.total_price}</p>
+      <p>حالة الحجز: ${booking.booking_status}</p>
+
+      <button type="button" onclick="editRoomBooking(${booking.booking_id})">
+        تعديل الحجز
+      </button>
+
+      <button type="button" onclick="deleteRoomBooking(${booking.booking_id})">
+        حذف الحجز
+      </button>
+    </div>
+  `).join("");
+}
     
