@@ -826,4 +826,48 @@ async function loadAdminRoomBookings() {
     </div>
   `).join("");
 }
+async function editRoomBooking(bookingId) {
+  const count = prompt("اكتبي عدد النزلاء الجديد:");
+  if (count === null || count.trim() === "" || Number(count) <= 0) return;
+
+  const price = prompt("اكتبي السعر الإجمالي الجديد:");
+  if (price === null || price.trim() === "" || Number(price) < 0) return;
+
+  const status = prompt("اكتبي حالة الحجز الجديدة:");
+  if (status === null || status.trim() === "") return;
+
+  const { error } = await supabaseClient
+    .from("bookings")
+    .update({
+      guests_count: Number(count),
+      total_price: Number(price),
+      booking_status: status
+    })
+    .eq("booking_id", bookingId);
+
+  if (error) {
+    alert("حصل خطأ أثناء التعديل: " + error.message);
+    return;
+  }
+
+  alert("تم تعديل حجز الغرفة بنجاح");
+  loadAdminRoomBookings();
+}
+
+async function deleteRoomBooking(bookingId) {
+  if (!confirm("هل أنت متأكدة من حذف حجز الغرفة؟")) return;
+
+  const { error } = await supabaseClient
+    .from("bookings")
+    .delete()
+    .eq("booking_id", bookingId);
+
+  if (error) {
+    alert("حصل خطأ أثناء الحذف: " + error.message);
+    return;
+  }
+
+  alert("تم حذف حجز الغرفة بنجاح");
+  loadAdminRoomBookings();
+      }
     
