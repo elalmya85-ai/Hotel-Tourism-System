@@ -990,18 +990,15 @@ async function loadPublicTrips() {
     return;
   }
 
-  data.forEach(trip => {
-    const option = document.createElement("option");
-    option.value = trip.trip_id;
-    option.textContent =
-      `${trip.trip_name} - ${trip.destination} - السعر ${trip.price}`;
-    tripSelect.appendChild(option);
-    console.log("عدد الرحلات داخل القائمة:", tripSelect.options.length);
-console.log("القائمة نفسها:", tripSelect.innerHTML);
-    console.log("تمت إضافة الرحلة:", trip.trip_name);
-  });
-
-  list.innerHTML = data.map(trip => `
+  tripSelect.innerHTML =
+  '<option value="">اختار الرحلة المناسبة</option>' +
+  data.map(trip => `
+    <option value="${trip.trip_id}">
+      ${trip.trip_name} - ${trip.destination} - السعر ${trip.price}
+    </option>
+  `).join("");
+    
+    list.innerHTML = data.map(trip => `
     <div class="card">
       <h3>${trip.trip_name}</h3>
       <p>الوجهة: ${trip.destination}</p>
