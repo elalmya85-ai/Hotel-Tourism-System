@@ -1019,3 +1019,46 @@ data.forEach(trip => {
     </div>
   `).join("");
 }
+// تأكيد حجز الرحلة من موقع العميل
+async function confirmTripBooking() {
+  const name = document.getElementById("trip_guest_name").value.trim();
+  const email = document.getElementById("trip_guest_email").value.trim();
+  const phone = document.getElementById("trip_guest_phone").value.trim();
+  const tripId = document.getElementById("guest_trip_id").value;
+  const travelersCount = Number(
+    document.getElementById("trip_travelers_count").value
+  );
+
+  const message = document.getElementById("trip-booking-message");
+
+  if (!name || !email || !phone || !tripId || !travelersCount) {
+    message.textContent = "من فضلك أدخل جميع البيانات واختار الرحلة.";
+    return;
+  }
+
+  if (travelersCount <= 0) {
+    message.textContent = "عدد المسافرين لازم يكون أكبر من صفر.";
+    return;
+  }
+
+  message.textContent = "جاري تسجيل الحجز...";
+
+  const { data, error } = await supabaseClient.rpc(
+    "create_guest_trip_booking",
+    {
+      p_name: name,
+      p_email: email,
+      p_phone: phone,
+      p_trip_id: Number(tripId),
+      p_travelers_count: travelersCount
+    }
+  );
+
+  if (error) {
+    message.textContent = "حصل خطأ أثناء الحجز: " + error.message;
+    return;
+  }
+
+  message.textContent =
+    "تم حجز الرحلة بنجاح! رقم الحجز: " + data;
+}
