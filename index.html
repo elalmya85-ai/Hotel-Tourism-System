@@ -110,11 +110,20 @@
 <div id="guest-booking-message"></div>
         </section>
 
-        <section class="card" id="trips">
-            <h2>الرحلات السياحية</h2>
-            <p>التعرف على الرحلات السياحية المتاحة.</p>
-            <button>عرض الرحلات</button>
-        </section>
+    <section class="card" id="trips">
+    <h2>الرحلات السياحية</h2>
+    <p>تعرف على الرحلات السياحية المتاحة واحجز رحلتك.</p>
+
+    <button onclick="loadPublicTrips()">
+        عرض الرحلات المتاحة
+    </button>
+
+    <div id="public-trips-list"></div>
+    </section>
+        
+        
+            
+    
 
         <section class="card" id="bookings">
             <h2>إدارة الحجوزات</h2>
