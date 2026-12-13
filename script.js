@@ -496,17 +496,14 @@ async function addTrip() {
 
   loadAdminTrips();
 }
-
-        
-    
-      async function loadAdminTrips() {
+async function loadAdminTrips() {
   const list = document.getElementById("trips-admin-list");
 
   list.innerHTML = "جاري تحميل الرحلات...";
 
   const { data, error } = await supabaseClient
     .from("trips")
-    .select("trip_id, trip_name, destination, departure_date, return_date, description")
+    .select("trip_id, trip_name, destination, departure_date, return_date, price, description")
     .order("trip_id", { ascending: true });
 
   if (error) {
@@ -525,8 +522,12 @@ async function addTrip() {
       <p>وجهة الرحلة: ${trip.destination}</p>
       <p>تاريخ الذهاب: ${trip.departure_date}</p>
       <p>تاريخ العودة: ${trip.return_date}</p>
+      <p>سعر الرحلة: ${trip.price}</p>
       <p>الوصف: ${trip.description || "لا يوجد وصف"}</p>
       <p>رقم الرحلة: ${trip.trip_id}</p>
     </div>
   `).join("");
-      }
+}
+        
+    
+      
