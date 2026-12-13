@@ -990,13 +990,22 @@ async function loadPublicTrips() {
     return;
   }
 
-  tripSelect.innerHTML =
-  '<option value="">اختار الرحلة المناسبة</option>' +
-  data.map(trip => `
-    <option value="${trip.trip_id}">
-      ${trip.trip_name} - ${trip.destination} - السعر ${trip.price}
-    </option>
-  `).join("");
+  tripSelect.innerHTML = "";
+
+const firstOption = document.createElement("option");
+firstOption.value = "";
+firstOption.textContent = "اختار الرحلة المناسبة";
+tripSelect.appendChild(firstOption);
+
+data.forEach(trip => {
+  const option = document.createElement("option");
+  option.value = String(trip.trip_id);
+  option.textContent =
+    trip.trip_name + " - " + trip.destination + " - السعر " + trip.price;
+
+  tripSelect.appendChild(option);
+});
+  
     
     list.innerHTML = data.map(trip => `
     <div class="card">
