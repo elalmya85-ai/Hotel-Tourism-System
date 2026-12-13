@@ -953,3 +953,6 @@ async function confirmRoomBooking() {
 
   message.textContent = "تم إرسال الحجز بنجاح. رقم الحجز: " + data;
 }
+document.addEventListener("DOMContentLoaded", function() {
+  loadAvailableRooms();
+});
