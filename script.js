@@ -995,6 +995,7 @@ async function loadPublicTrips() {
     option.textContent =
       `${trip.trip_name} - ${trip.destination} - السعر ${trip.price}`;
     tripSelect.appendChild(option);
+    console.log("تمت إضافة الرحلة:", trip.trip_name);
   });
 
   list.innerHTML = data.map(trip => `
