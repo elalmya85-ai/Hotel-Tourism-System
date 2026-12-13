@@ -449,11 +449,13 @@ async function addTrip() {
   const departureDate = document.getElementById("trip_departure_date").value;
   const returnDate = document.getElementById("trip_return_date").value;
   const price = Number(document.getElementById("trip_price").value);
+  const totalSeats = Number(document.getElementById("trip_total_seats").value);
   const description = document.getElementById("trip_description").value.trim();
 
   if (
-    !name || !destination || !departureDate ||
-    !returnDate || document.getElementById("trip_price").value === ""
+    !name || !destination || !departureDate || !returnDate ||
+    document.getElementById("trip_price").value === "" ||
+    document.getElementById("trip_total_seats").value === ""
   ) {
     alert("من فضلك املئي جميع البيانات المطلوبة");
     return;
@@ -464,8 +466,8 @@ async function addTrip() {
     return;
   }
 
-  if (price < 0 || !Number.isFinite(price)) {
-    alert("من فضلك اكتبي سعر صحيح");
+  if (price < 0 || totalSeats <= 0) {
+    alert("السعر يجب ألا يكون سالبًا وعدد المقاعد أكبر من صفر");
     return;
   }
 
@@ -477,6 +479,7 @@ async function addTrip() {
       departure_date: departureDate,
       return_date: returnDate,
       price: price,
+      total_seats: totalSeats,
       description: description
     }]);
 
@@ -492,10 +495,12 @@ async function addTrip() {
   document.getElementById("trip_departure_date").value = "";
   document.getElementById("trip_return_date").value = "";
   document.getElementById("trip_price").value = "";
+  document.getElementById("trip_total_seats").value = "";
   document.getElementById("trip_description").value = "";
 
   loadAdminTrips();
 }
+                          
 async function loadAdminTrips() {
   const list = document.getElementById("trips-admin-list");
 
