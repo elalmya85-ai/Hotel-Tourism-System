@@ -106,6 +106,35 @@
 
 <div id="trips-admin-list"></div>
     
+<hr>
+
+<h3>إدارة حجوزات الرحلات</h3>
+
+<input type="number" id="booking_customer_id" placeholder="رقم العميل">
+
+<input type="number" id="booking_trip_id" placeholder="رقم الرحلة">
+
+<input type="number" id="booking_travelers_count" placeholder="عدد المسافرين">
+
+<input type="number" id="booking_total_price" placeholder="السعر الإجمالي">
+
+<select id="booking_status">
+  <option value="مؤكد">مؤكد</option>
+  <option value="قيد التأكيد">قيد التأكيد</option>
+  <option value="ملغي">ملغي</option>
+</select>
+
+<button type="button" onclick="addTripBooking()">
+  إضافة حجز
+</button>
+
+<button type="button" onclick="loadAdminTripBookings()">
+  عرض الحجوزات
+</button>
+
+<div id="trip-bookings-admin-list"></div>
+    
+    
     
     <button onclick="location.href='index.html'">
       عرض الموقع الرئيسي
