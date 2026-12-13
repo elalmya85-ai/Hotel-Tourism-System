@@ -508,7 +508,7 @@ async function loadAdminTrips() {
 
   const { data, error } = await supabaseClient
     .from("trips")
-    .select("trip_id, trip_name, destination, departure_date, return_date, price, description")
+    .select("trip_id, trip_name, destination, departure_date, return_date, price, total_seats, description")
     .order("trip_id", { ascending: true });
 
   if (error) {
@@ -528,11 +528,9 @@ async function loadAdminTrips() {
       <p>تاريخ الذهاب: ${trip.departure_date}</p>
       <p>تاريخ العودة: ${trip.return_date}</p>
       <p>سعر الرحلة: ${trip.price}</p>
+      <p>عدد المقاعد: ${trip.total_seats}</p>
       <p>الوصف: ${trip.description || "لا يوجد وصف"}</p>
       <p>رقم الرحلة: ${trip.trip_id}</p>
     </div>
   `).join("");
-}
-        
-    
-      
+}     
