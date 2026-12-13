@@ -871,12 +871,15 @@ async function deleteRoomBooking(bookingId) {
   loadAdminRoomBookings();
       }
     
+
 async function loadAvailableRooms() {
   const list = document.getElementById("available-rooms-list");
+  const roomSelect = document.getElementById("guest_room_id");
 
-  if (!list) return;
+  if (!list || !roomSelect) return;
 
   list.innerHTML = "جاري تحميل الغرف المتاحة...";
+  roomSelect.innerHTML = '<option value="">اختار الغرفة المناسبة</option>';
 
   const { data, error } = await supabaseClient
     .from("rooms")
@@ -894,17 +897,25 @@ async function loadAvailableRooms() {
     return;
   }
 
+  data.forEach(room => {
+    roomSelect.innerHTML += `
+      <option value="${room.room_id}">
+        الغرفة ${room.room_number} - ${room.room_type} - سعر الليلة ${room.price_per_night}
+      </option>
+    `;
+  });
+
   list.innerHTML = data.map(room => `
     <div class="card">
       <h3>الغرفة رقم: ${room.room_number}</h3>
-      <p>رقم الفندق: ${room.hotel_id}</p>
       <p>نوع الغرفة: ${room.room_type}</p>
       <p>سعر الليلة: ${room.price_per_night}</p>
       <p>عدد الأشخاص: ${room.capacity}</p>
-      <p>الحالة: ${room.status}</p>
     </div>
   `).join("");
-      }
+}
+
+  
 async function confirmRoomBooking() {
   const name = document.getElementById("guest_name").value.trim();
   const email = document.getElementById("guest_email").value.trim();
