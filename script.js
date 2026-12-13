@@ -905,3 +905,40 @@ async function loadAvailableRooms() {
     </div>
   `).join("");
       }
+async function confirmRoomBooking() {
+  const name = document.getElementById("guest_name").value.trim();
+  const email = document.getElementById("guest_email").value.trim();
+  const phone = document.getElementById("guest_phone").value.trim();
+  const roomId = Number(document.getElementById("guest_room_id").value);
+  const checkIn = document.getElementById("guest_check_in").value;
+  const checkOut = document.getElementById("guest_check_out").value;
+  const guests = Number(document.getElementById("guest_count").value);
+  const message = document.getElementById("guest-booking-message");
+
+  if (!name || !email || !phone || !roomId || !checkIn || !checkOut || guests <= 0) {
+    message.textContent = "من فضلك املأ جميع البيانات";
+    return;
+  }
+
+  message.textContent = "جاري تأكيد الحجز...";
+
+  const { data, error } = await supabaseClient.rpc(
+    "create_guest_room_booking",
+    {
+      p_name: name,
+      p_email: email,
+      p_phone: phone,
+      p_room_id: roomId,
+      p_check_in: checkIn,
+      p_check_out: checkOut,
+      p_guests_count: guests
+    }
+  );
+
+  if (error) {
+    message.textContent = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  message.textContent = "تم إرسال الحجز بنجاح. رقم الحجز: " + data;
+}
