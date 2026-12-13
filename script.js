@@ -546,6 +546,80 @@ async function loadAdminTrips() {
       <p>عدد المقاعد: ${trip.total_seats}</p>
       <p>الوصف: ${trip.description || "لا يوجد وصف"}</p>
       <p>رقم الرحلة: ${trip.trip_id}</p>
+
+      <button type="button" onclick="editTrip(${trip.trip_id})">
+        تعديل الرحلة
+      </button>
+
+      <button type="button" onclick="deleteTrip(${trip.trip_id})">
+        حذف الرحلة
+      </button>
     </div>
   `).join("");
-}     
+}
+
+async function editTrip(tripId) {
+  const newName = prompt("اكتبي اسم الرحلة الجديد:");
+  if (newName === null || newName.trim() === "") return;
+
+  const newDestination = prompt("اكتبي وجهة الرحلة الجديدة:");
+  if (newDestination === null || newDestination.trim() === "") return;
+
+  const newDepartureDate = prompt("اكتبي تاريخ الذهاب الجديد (YYYY-MM-DD):");
+  if (newDepartureDate === null || newDepartureDate.trim() === "") return;
+
+  const newReturnDate = prompt("اكتبي تاريخ العودة الجديد (YYYY-MM-DD):");
+  if (newReturnDate === null || newReturnDate.trim() === "") return;
+
+  if (newReturnDate < newDepartureDate) {
+    alert("تاريخ العودة لازم يكون بعد تاريخ الذهاب");
+    return;
+  }
+
+  const newPrice = prompt("اكتبي سعر الرحلة الجديد:");
+  if (newPrice === null || newPrice.trim() === "" || Number(newPrice) < 0) return;
+
+  const newSeats = prompt("اكتبي عدد المقاعد الجديد:");
+  if (newSeats === null || newSeats.trim() === "" || Number(newSeats) <= 0) return;
+
+  const newDescription = prompt("اكتبي وصف الرحلة الجديد:");
+
+  const { error } = await supabaseClient
+    .from("trips")
+    .update({
+      trip_name: newName,
+      destination: newDestination,
+      departure_date: newDepartureDate,
+      return_date: newReturnDate,
+      price: Number(newPrice),
+      total_seats: Number(newSeats),
+      description: newDescription || ""
+    })
+    .eq("trip_id", tripId);
+
+  if (error) {
+    alert("حصل خطأ أثناء التعديل: " + error.message);
+    return;
+  }
+
+  alert("تم تعديل الرحلة بنجاح");
+  loadAdminTrips();
+}
+
+async function deleteTrip(tripId) {
+  if (!confirm("هل أنت متأكد من حذف هذه الرحلة؟")) return;
+
+  const { error } = await supabaseClient
+    .from("trips")
+    .delete()
+    .eq("trip_id", tripId);
+
+  if (error) {
+    alert("حصل خطأ أثناء الحذف: " + error.message);
+    return;
+  }
+
+  alert("تم حذف الرحلة بنجاح");
+  loadAdminTrips();
+                                  }
+    
