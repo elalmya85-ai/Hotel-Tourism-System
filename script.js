@@ -1021,6 +1021,7 @@ data.forEach(trip => {
 }
 // تأكيد حجز الرحلة من موقع العميل
 async function confirmTripBooking() {
+  alert("زر تأكيد حجز الرحلة يعمل");
   const name = document.getElementById("trip_guest_name").value.trim();
   const email = document.getElementById("trip_guest_email").value.trim();
   const phone = document.getElementById("trip_guest_phone").value.trim();
