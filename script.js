@@ -966,10 +966,13 @@ document.addEventListener("DOMContentLoaded", function() {
 // عرض الرحلات السياحية المتاحة للعميل
 async function loadPublicTrips() {
   const list = document.getElementById("public-trips-list");
+  const tripSelect = document.getElementById("guest_trip_id");
 
-  if (!list) return;
+  if (!list || !tripSelect) return;
 
   list.innerHTML = "جاري تحميل الرحلات...";
+  tripSelect.innerHTML =
+    '<option value="">اختار الرحلة المناسبة</option>';
 
   const { data, error } = await supabaseClient
     .from("trips")
@@ -985,6 +988,14 @@ async function loadPublicTrips() {
     list.innerHTML = "لا توجد رحلات متاحة حاليًا";
     return;
   }
+
+  data.forEach(trip => {
+    const option = document.createElement("option");
+    option.value = trip.trip_id;
+    option.textContent =
+      `${trip.trip_name} - ${trip.destination} - السعر ${trip.price}`;
+    tripSelect.appendChild(option);
+  });
 
   list.innerHTML = data.map(trip => `
     <div class="card">
