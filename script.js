@@ -1063,3 +1063,70 @@ async function confirmTripBooking() {
   message.textContent =
     "تم حجز الرحلة بنجاح! رقم الحجز: " + data;
 }
+async function loadGuestBookings() {
+  const email = document.getElementById("guest_booking_email").value.trim();
+  const phone = document.getElementById("guest_booking_phone").value.trim();
+  const list = document.getElementById("guest-bookings-list");
+
+  if (!email || !phone) {
+    list.textContent = "من فضلك أدخل البريد الإلكتروني ورقم الهاتف.";
+    return;
+  }
+
+  list.textContent = "جاري تحميل الحجوزات...";
+
+  const { data, error } = await supabaseClient.rpc("get_guest_bookings", {
+    p_email: email,
+    p_phone: phone
+  });
+
+  if (error) {
+    list.textContent = "حصل خطأ: " + error.message;
+    return;
+  }
+
+  const rooms = data?.rooms || [];
+  const trips = data?.trips || [];
+
+  if (rooms.length === 0 && trips.length === 0) {
+    list.textContent = "لا توجد حجوزات مسجلة.";
+    return;
+  }
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+
+  list.innerHTML = `
+    <h3>حجوزات الغرف</h3>
+    ${rooms.length ? rooms.map(b => `
+      <div class="card">
+        <p>رقم الحجز: ${esc(b.booking_id)}</p>
+        <p>الفندق: ${esc(b.hotel_name)}</p>
+        <p>رقم الغرفة: ${esc(b.room_number)}</p>
+        <p>تاريخ الدخول: ${esc(b.check_in)}</p>
+        <p>تاريخ الخروج: ${esc(b.check_out)}</p>
+        <p>عدد النزلاء: ${esc(b.guests_count)}</p>
+        <p>السعر الإجمالي: ${esc(b.total_price)}</p>
+        <p>الحالة: ${esc(b.booking_status)}</p>
+      </div>
+    `).join("") : "<p>لا توجد حجوزات غرف.</p>"}
+
+    <h3>حجوزات الرحلات</h3>
+    ${trips.length ? trips.map(b => `
+      <div class="card">
+        <p>رقم الحجز: ${esc(b.trip_booking_id)}</p>
+        <p>الرحلة: ${esc(b.trip_name)}</p>
+        <p>الوجهة: ${esc(b.destination)}</p>
+        <p>عدد المسافرين: ${esc(b.travelers_count)}</p>
+        <p>السعر الإجمالي: ${esc(b.total_price)}</p>
+        <p>تاريخ الحجز: ${esc(b.booking_date)}</p>
+        <p>الحالة: ${esc(b.booking_status)}</p>
+      </div>
+    `).join("") : "<p>لا توجد حجوزات رحلات.</p>"}
+  `;
+                               }
