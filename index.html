@@ -152,20 +152,26 @@
     <h2>إدارة الحجوزات</h2>
     <p>متابعة حجوزات الفنادق والرحلات السياحية.</p>
 
-    <input
-        type="email"
-        id="guest_booking_email"
-        placeholder="أدخل البريد الإلكتروني"
     
+<input
+    type="email"
+    id="guest_booking_email"
+    placeholder="أدخل البريد الإلكتروني"
+>
+
 <input
     type="tel"
     id="guest_booking_phone"
     placeholder="أدخل رقم الهاتف"
 >
-    <button onclick="loadGuestBookings()">
-        عرض الحجوزات
-    </button>
 
+<button onclick="loadGuestBookings()">
+    عرض الحجوزات
+</button>
+
+<div id="guest-bookings-list"></div>
+    
+    
     <div id="guest-bookings-list"></div>
 </section>
          
